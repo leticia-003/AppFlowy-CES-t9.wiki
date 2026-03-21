@@ -1,1 +1,20 @@
-Welcome to the AppFlowy-CES-t9 wiki!
+# AppFlowy – Compreensão e Evolução de Software
+
+## Group Information
+
+- **Students:**  
+  - Ana Carolina Coutinho (up202108685) 
+  - Beatriz Bernardo (up
+  - Letícia Coelho (up
+
+- **Course:** Compreensão e Evolução de Software
+- **Institution:** FEUP
+- **Academic Year:** 2025/2026  
+
+---
+
+## Project
+
+This wiki contains the analysis of the AppFlowy project.
+
+👉 [AppFlowy – Project Overview](AppFlowy-–-Project-Overview)
