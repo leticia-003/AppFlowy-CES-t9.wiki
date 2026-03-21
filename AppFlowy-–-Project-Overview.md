@@ -15,6 +15,17 @@ The project focuses on three main principles:
 
 ---
 
+## Visual Overview
+
+This section presents visual examples of AppFlowy’s interface and main features.
+
+<img width="100%" alt="AppFlowy Workspace" src="https://github.com/user-attachments/assets/d2771071-55d0-41f2-aa98-7c5ee8220117" />
+
+<img width="100%" alt="AppFlowy Features" src="https://github.com/user-attachments/assets/67ffbbe8-e032-48ce-85d3-8fe3405d5d59" />
+
+
+---
+
 ## Motivation for Project Selection
 
 This project was selected based on the following criteria:
