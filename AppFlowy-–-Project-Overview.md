@@ -51,27 +51,6 @@ The repository demonstrates a high level of activity:
 
 ---
 
-### Importance
-
-AppFlowy is relevant in both academic and industrial contexts because:
-- It addresses data privacy limitations present in many SaaS tools  
-- It provides an open-source alternative to widely adopted platforms such as Notion  
-- It supports self-hosting, which is particularly important for organizations with strict data governance requirements  
-
-**Conclusion:** The project has strong practical and industry relevance.
-
----
-
-### Suitability
-
-The project is well-suited for:
-- Software maintenance and evolution assignments  
-- Bug fixing and feature implementation  
-- Understanding large-scale, real-world systems  
-- Practicing collaborative development workflows using GitHub  
-
----
-
 ### Technologies
 
 #### Programming Languages
