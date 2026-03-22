@@ -5,7 +5,7 @@
 - **Students:**  
   - Ana Carolina Coutinho (up202108685) 
   - Beatriz Bernardo (up
-  - Letícia Coelho (up
+  - Letícia Coelho (up202108877)
 
 - **Course:** Compreensão e Evolução de Software
 - **Institution:** FEUP
