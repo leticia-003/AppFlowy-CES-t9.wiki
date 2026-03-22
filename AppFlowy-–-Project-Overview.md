@@ -87,10 +87,13 @@ The project is currently in an active development and evolution phase:
 
 ### Issues and Contributions
 
-- Approximately 900 open issues  
+- Approximately 500 open issues  
 - Around 40 active pull requests  
 - Clearly defined contribution guidelines  
 - Active and collaborative open-source community  
+
+<img width="1217" height="855" alt="image" src="https://github.com/user-attachments/assets/8907980b-eb79-4cb8-9a03-21adf94fe6ae" />
+
 
 **Conclusion:** The project provides a large number of opportunities for:
 - Bug fixing  
