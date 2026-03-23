@@ -36,6 +36,20 @@ This project was selected based on the following criteria:
 
 ---
 
+## How important is it? What is it good for?
+
+AppFlowy is highly relevant in today’s context, especially due to increasing concerns about **data privacy and vendor lock-in**.
+
+It is useful for:
+- Personal productivity and organization  
+- Team collaboration  
+- Knowledge management  
+- Task and project tracking  
+
+Its open-source and self-hosted nature makes it particularly valuable for users and organizations that require **full control over their data**.
+
+---
+
 ## Project Analysis
 
 ### Project Activity (Liveness)
