@@ -264,34 +264,34 @@ The most important code fragments involved in this issue are:
 
 ## Design of the fix
 
-The fix was designed to reuse the duplication functionality that already existed instead of creating a separate duplication mechanism.
+The fix was designed to extend the existing block duplication functionality through the editor shortcut system, instead of introducing a completely separate duplication flow.
 
-The editor already had a **Duplicate** action in the block action menu, so the goal was not to create a new feature from scratch. The missing part was connecting that action to the shortcut system and exposing the shortcut in the user interface.
+The editor already had a **Duplicate** action in the block action menu, so the goal was not to create a new feature from scratch. The missing part was adding keyboard shortcut support for that behavior and exposing the shortcut in the user interface.
 
-**Design decision**
+### Design decision
 
 The implemented solution follows these steps:
 
-1. register a new shortcut for duplication
-2. bind that shortcut to a duplication handler
-3. support both single-block and multi-block duplication
-4. show the shortcut in the block action menu
-5. validate the behavior through integration tests
+- register a new shortcut for duplication
+- bind that shortcut to a dedicated duplication handler
+- support both single-block and multi-block duplication
+- show the shortcut in the block action menu
+- validate the behavior through integration tests
 
-**Why this design makes sense**
+### Why this design makes sense
 
 This approach is better because:
 
-- it avoids duplicating logic
+- it avoids duplicating unnecessary UI-driven logic
 - it keeps shortcut behavior consistent with existing editor commands
 - it makes the fix easier to maintain
-- it ensures that the same duplication behavior is used from both the menu and the keyboard
+- it ensures that duplication behaves consistently whether triggered from the menu or from the keyboard
 
-**Main design concern**
+### Main design concern
 
-The main challenge was handling **multiple selected blocks** correctly.
+The main challenge was handling multiple selected blocks correctly.
 
-A simple implementation could duplicate only the currently focused block, but the issue explicitly requires duplicating **all selected blocks** when the selection spans more than one block. Because of that, the handler had to inspect the selection carefully and branch between single-block and multi-block duplication.
+A simple implementation could duplicate only the currently focused block, but the issue explicitly requires duplicating all selected blocks when the selection spans more than one block. Because of that, the handler had to inspect the selection carefully and branch between single-block and multi-block duplication.
 
 ---
 
@@ -369,6 +369,8 @@ List<CommandShortcutEvent> commandShortcutEvents = [
 
 ```
 
+<img width="1221" height="444" alt="image" src="https://github.com/user-attachments/assets/f604475a-a34e-4992-8382-d74ffd73609b" />
+
 
 **Defining the duplication shortcut and its handler**
 
@@ -385,6 +387,11 @@ import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
+/// Duplicate block(s).
+///
+/// - support
+///   - desktop
+///   - web
 final CommandShortcutEvent customDuplicateBlockCommand = CommandShortcutEvent(
   key: 'duplicate selected block',
   getDescription: () => LocaleKeys.document_plugins_optionAction_duplicate.tr(),
@@ -432,6 +439,7 @@ CommandShortcutEventHandler _duplicateBlockCommandHandler = (editorState) {
 
   return KeyEventResult.handled;
 };
+
 ```
 
 **Showing the shortcut in the block action menu**
@@ -464,7 +472,10 @@ class OptionActionWrapper extends ActionCell {
   @override
   String get name => inner.description;
 }
+
 ```
+
+<img width="1205" height="807" alt="image" src="https://github.com/user-attachments/assets/e1d0684f-08d2-402a-80ed-c1d8386bafba" />
 
 
 This change is small, but it is important for discoverability because users can now see the shortcut directly in the same place where the Duplicate action was already available.
@@ -474,125 +485,130 @@ This change is small, but it is important for discoverability because users can 
 The behavior was validated in document_shortcuts_test.dart using integration tests.
 Two dedicated tests were added: one for duplicating the current block and one for duplicating a multi-block selection. Both tests simulate pressing D together with Control on Windows/Linux or Meta on macOS, then verify the resulting document structure.
 
-```dart
-testWidgets('custom duplicate block command - duplicate current block', (
-  tester,
-) async {
-  await tester.initializeAppFlowy();
-  await tester.tapAnonymousSignInButton();
-
-  const pageName = 'Test Duplicate Block Shortcut';
-  await tester.createNewPageWithNameUnderParent(name: pageName);
-
-  await tester.tap(find.byType(AppFlowyEditor));
-
-  final editorState = tester.editor.getCurrentEditorState();
-  final transaction = editorState.transaction;
-  const text1 = 'First block';
-  const text2 = 'Second block';
-  transaction.insertNodes(
-    [0],
-    [
-      paragraphNode(text: text1),
-      paragraphNode(text: text2),
-    ],
-  );
-  await editorState.apply(transaction);
-  await tester.pumpAndSettle();
-
-  await tester.editor.updateSelection(
-    Selection.collapsed(
-      Position(path: [0], offset: text1.length),
-    ),
-  );
-
-  await tester.simulateKeyEvent(
-    LogicalKeyboardKey.keyD,
-    isControlPressed: !UniversalPlatform.isMacOS,
-    isMetaPressed: UniversalPlatform.isMacOS,
-  );
-  await tester.pumpAndSettle();
-
-  expect(
-    tester.editor.getNodeAtPath([0]).delta?.toPlainText(),
-    equals(text1),
-  );
-  expect(
-    tester.editor.getNodeAtPath([1]).delta?.toPlainText(),
-    equals(text1),
-  );
-  expect(
-    tester.editor.getNodeAtPath([2]).delta?.toPlainText(),
-    equals(text2),
-  );
-});
-```
-
 Test for duplicating the current block
 
+
 ```dart
-testWidgets(
-    'custom duplicate block command - duplicate multi-block selection', (
-  tester,
-) async {
-  await tester.initializeAppFlowy();
-  await tester.tapAnonymousSignInButton();
+    testWidgets('custom duplicate block command - duplicate current block', (
+      tester,
+    ) async {
+      await tester.initializeAppFlowy();
+      await tester.tapAnonymousSignInButton();
 
-  const pageName = 'Test Duplicate Multi Block Shortcut';
-  await tester.createNewPageWithNameUnderParent(name: pageName);
+      const pageName = 'Test Duplicate Block Shortcut';
+      await tester.createNewPageWithNameUnderParent(name: pageName);
 
-  await tester.tap(find.byType(AppFlowyEditor));
+      await tester.tap(find.byType(AppFlowyEditor));
 
-  final editorState = tester.editor.getCurrentEditorState();
-  final transaction = editorState.transaction;
-  const text1 = 'First block';
-  const text2 = 'Second block';
-  const text3 = 'Third block';
-  transaction.insertNodes(
-    [0],
-    [
-      paragraphNode(text: text1),
-      paragraphNode(text: text2),
-      paragraphNode(text: text3),
-    ],
-  );
-  await editorState.apply(transaction);
-  await tester.pumpAndSettle();
+      final editorState = tester.editor.getCurrentEditorState();
+      final transaction = editorState.transaction;
+      const text1 = 'First block';
+      const text2 = 'Second block';
+      transaction.insertNodes(
+        [0],
+        [
+          paragraphNode(text: text1),
+          paragraphNode(text: text2),
+        ],
+      );
+      await editorState.apply(transaction);
+      await tester.pumpAndSettle();
 
-  editorState.selection = Selection(
-    start: Position(path: [0]),
-    end: Position(path: [1], offset: text2.length),
-  );
+      await tester.editor.updateSelection(
+        Selection.collapsed(
+          Position(path: [0], offset: text1.length),
+        ),
+      );
 
-  await tester.simulateKeyEvent(
-    LogicalKeyboardKey.keyD,
-    isControlPressed: !UniversalPlatform.isMacOS,
-    isMetaPressed: UniversalPlatform.isMacOS,
-  );
-  await tester.pumpAndSettle();
+      await tester.simulateKeyEvent(
+        LogicalKeyboardKey.keyD,
+        isControlPressed: !UniversalPlatform.isMacOS,
+        isMetaPressed: UniversalPlatform.isMacOS,
+      );
+      await tester.pumpAndSettle();
 
-  expect(editorState.document.root.children, hasLength(5));
-  expect(
-    tester.editor.getNodeAtPath([0]).delta?.toPlainText(),
-    equals(text1),
-  );
-  expect(
-    tester.editor.getNodeAtPath([1]).delta?.toPlainText(),
-    equals(text2),
-  );
-  expect(
-    tester.editor.getNodeAtPath([2]).delta?.toPlainText(),
-    equals(text1),
-  );
-  expect(
-    tester.editor.getNodeAtPath([3]).delta?.toPlainText(),
-    equals(text2),
-  );
-  expect(
-    tester.editor.getNodeAtPath([4]).delta?.toPlainText(),
-    equals(text3),
-  );
-});
+      expect(
+        tester.editor.getNodeAtPath([0]).delta?.toPlainText(),
+        equals(text1),
+      );
+      expect(
+        tester.editor.getNodeAtPath([1]).delta?.toPlainText(),
+        equals(text1),
+      );
+      expect(
+        tester.editor.getNodeAtPath([2]).delta?.toPlainText(),
+        equals(text2),
+      );
+    });
+
+
+```
+
+Test for duplicating a multi-block selection
+
+```dart
+    testWidgets(
+        'custom duplicate block command - duplicate multi-block selection', (
+      tester,
+    ) async {
+      await tester.initializeAppFlowy();
+      await tester.tapAnonymousSignInButton();
+
+      const pageName = 'Test Duplicate Multi Block Shortcut';
+      await tester.createNewPageWithNameUnderParent(name: pageName);
+
+      await tester.tap(find.byType(AppFlowyEditor));
+
+      final editorState = tester.editor.getCurrentEditorState();
+      final transaction = editorState.transaction;
+      const text1 = 'First block';
+      const text2 = 'Second block';
+      const text3 = 'Third block';
+      transaction.insertNodes(
+        [0],
+        [
+          paragraphNode(text: text1),
+          paragraphNode(text: text2),
+          paragraphNode(text: text3),
+        ],
+      );
+      await editorState.apply(transaction);
+      await tester.pumpAndSettle();
+
+      editorState.selection = Selection(
+        start: Position(path: [0]),
+        end: Position(path: [1], offset: text2.length),
+      );
+
+      await tester.simulateKeyEvent(
+        LogicalKeyboardKey.keyD,
+        isControlPressed: !UniversalPlatform.isMacOS,
+        isMetaPressed: UniversalPlatform.isMacOS,
+      );
+      await tester.pumpAndSettle();
+
+      expect(editorState.document.root.children, hasLength(5));
+      expect(
+        tester.editor.getNodeAtPath([0]).delta?.toPlainText(),
+        equals(text1),
+      );
+      expect(
+        tester.editor.getNodeAtPath([1]).delta?.toPlainText(),
+        equals(text2),
+      );
+      expect(
+        tester.editor.getNodeAtPath([2]).delta?.toPlainText(),
+        equals(text1),
+      );
+      expect(
+        tester.editor.getNodeAtPath([3]).delta?.toPlainText(),
+        equals(text2),
+      );
+      expect(
+        tester.editor.getNodeAtPath([4]).delta?.toPlainText(),
+        equals(text3),
+      );
+    });
 ```
 
 **Summary of what these snippets show**
