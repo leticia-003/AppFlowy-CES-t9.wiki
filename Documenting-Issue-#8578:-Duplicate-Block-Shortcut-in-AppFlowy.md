@@ -2,7 +2,7 @@
 
 **Author**
 
-- Ana Carolinda da Costa Coutinho - up202108685
+- Ana Carolina da Costa Coutinho - up202108685
 
 ## Issue identification
 
