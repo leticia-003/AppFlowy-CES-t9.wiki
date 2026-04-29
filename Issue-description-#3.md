@@ -15,3 +15,24 @@ The absence of hashtags limits the ability to organize content semantically, qui
 - As a user I want hashtags to be preserved when copying or exporting text.
 
 
+<img width="1897" height="250" alt="Captura de ecrã 2026-04-13 212119" src="https://github.com/user-attachments/assets/496ef821-aca3-4068-8495-21ea7a951e37" />
+
+<img width="1300" height="553" alt="Captura de ecrã 2026-04-13 212154" src="https://github.com/user-attachments/assets/afa95995-8e49-4ccc-8ee4-8a290cf4d028" />
+
+## Design of the Fix
+
+The solution follows the architecture already used for `@mentions` but introduces a **separate and simplified system** for hashtags to avoid coupling with page references or backend logic.
+
+Key design decisions:
+- Implement hashtags as **inline blocks**, similar to mentions.
+- Use a dedicated attribute (`hashtag`) instead of reusing mention logic.
+- Create a separate inline action trigger (`#`) independent of `@`.
+- Keep the system lightweight (no backend dependency).
+
+### Behaviour Design
+
+- Typing `#` opens a suggestion menu.
+- Selecting a tag inserts a styled inline element.
+- A space is automatically inserted after the hashtag.
+- Cursor moves after the inserted hashtag → user can continue typing.
+
