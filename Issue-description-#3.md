@@ -29,10 +29,20 @@ Key design decisions:
 - Create a separate inline action trigger (`#`) independent of `@`.
 - Keep the system lightweight (no backend dependency).
 
-### Behaviour Design
+### Behaviour design
 
 - Typing `#` opens a suggestion menu.
 - Selecting a tag inserts a styled inline element.
 - A space is automatically inserted after the hashtag.
 - Cursor moves after the inserted hashtag → user can continue typing.
+
+## Source Code Changes
+
+### New files
+
+- `hashtag_block_keys.dart`
+- `hashtag_block.dart`
+- `hashtag_transaction_handler.dart`
+- `hashtag_reference.dart`
+- `hashtag_actions_command.dart`
 
