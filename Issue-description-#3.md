@@ -46,3 +46,35 @@ Key design decisions:
 - `hashtag_reference.dart`
 - `hashtag_actions_command.dart`
 
+### Modified Files
+
+#### 1. Editor integration
+
+- `editor_page.dart`
+  - Added `hashtagActionsService`
+  - Passed service to shortcut builder
+  - Added disposal of service
+
+#### 2. Shortcut registration
+
+- `character_shortcuts.dart`
+  - Added new shortcut:
+    ```dart
+    hashtagActionsCommand(...)
+    ```
+
+### 3. Inline action handler
+
+Implemented `HashtagReferenceService` (in `hashtag_reference.dart`??????):
+
+- Provides static suggestions (`todo`, `bug`, `idea` and others)
+- Handles selection logic
+
+#### Key fix (cursor issue)
+
+```dart
+..replaceText(...)
+..insertText(node, start + 1, ' ')
+..afterSelection = Selection.collapsed(...)
+```
+
