@@ -728,3 +728,49 @@ Another important point is that this issue involves several related concerns:
 * UI consistency
 * multi-selection correctness
 * settings discoverability
+
+---
+
+## Project Maintainability Status
+
+Based on my experience while working on this issue, I would rate the maintainability of the AppFlowy project as **4 out of 5**.
+
+Overall, the project is reasonably well structured and it is possible to understand how things work, but it still requires some effort to navigate the codebase and find the right places to make changes.
+
+### Documentation (3/5)
+
+The documentation exists, but it is not always enough when trying to understand specific parts of the system, especially the editor and shortcut handling.
+
+In my case, it was not immediately obvious where keyboard shortcuts were defined or how they were connected to editor actions. I had to explore multiple files before understanding the full flow.
+
+Improvements:
+- Add clearer documentation about the editor architecture
+- Provide examples of how to add or modify shortcuts
+- Include short explanations for key components
+
+### Source Code (4/5)
+
+The code is generally well organized and modular. Once I found the relevant files, such as the shortcut registration and command handler, it was possible to implement the feature without major issues.
+
+However, some parts of the editor logic are not very easy to understand at first, especially around selections and transactions. It took some time to understand how duplication should work for multiple blocks.
+
+Improvements:
+- Add more inline comments in complex logic
+- Improve clarity in some method names
+- Provide small examples of common operations
+
+### Community / Issue Quality (4/5)
+
+The GitHub issue (#8578) was clear and well described. It included the expected behavior and requirements, which made it easier to understand what needed to be implemented.
+
+Even though I did not interact directly with the community, the issue itself was enough to guide the work.
+
+Improvements:
+- Provide more examples of similar past issues
+- Add contribution guidelines focused on common tasks
+
+### Overall Assessment
+
+From this task, I can say that the project is maintainable, but not trivial to work with at the beginning. It requires some exploration and understanding of internal structures.
+
+Once the main concepts are clear, making changes becomes easier. However, better documentation and guidance would reduce the initial effort and make the project more accessible, especially for new contributors.
