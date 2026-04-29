@@ -4,10 +4,7 @@
 
 The application currently supports inline actions using the `@` character (mentions) but lacks support for hashtags (`#`), which are widely used for categorization and quick tagging in modern editors.
 
-The absence of hashtags limits the ability to:
-- Organize content semantically
-- Quickly reference topics
-- Improve user productivity when structuring notes
+The absence of hashtags limits the ability to organize content semantically, quickly reference topics and improve user productivity when structuring notes.
 
 ### Requirements
 
@@ -16,3 +13,5 @@ The absence of hashtags limits the ability to:
 - As a user I want to continue typing after inserting a hashtag.
 - As a user I want hashtags to be visually distinct from normal text.
 - As a user I want hashtags to be preserved when copying or exporting text.
+
+
