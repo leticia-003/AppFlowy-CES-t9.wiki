@@ -107,6 +107,8 @@ and UX intuitive.
 
 ## UML and behaviour flow (conceptual)
 
+**fazer o uml!!!!**
+
 **Before fix:** User types `#` -> No action triggered
 
 <img width="1897" height="250" alt="Captura de ecrã 2026-04-13 212119" src="https://github.com/user-attachments/assets/496ef821-aca3-4068-8495-21ea7a951e37" /> <br>
