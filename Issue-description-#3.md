@@ -36,6 +36,9 @@ Key design decisions:
 
 ## Source Code Changes
 
+<img width="944" height="956" alt="image" src="https://github.com/user-attachments/assets/dd5c23b6-5645-42b5-aae7-960b570e9e4f" /><br>
+
+
 ### New files
 
 - `hashtag_block_keys.dart` defines the keys and structure used to store hashtags in the editor including the helper to build hashtag attributes.
