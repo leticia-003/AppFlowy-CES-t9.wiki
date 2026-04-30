@@ -134,13 +134,23 @@ The feature was tested manually by inserting several different hashtags through 
 The expected behaviour was achieved when hashtags appeared correctly in the editor, the cursor moved to the correct position after insertion and the editor continued working without crashes, freezes or unexpected text editing issues.
 
 
+## Result
+
+The final result is a functional hashtag system for the AppFlowy editor. The feature allows users to type `#`, open a hashtag suggestion menu, select a tag, insert it as an inline element and continue typing normally afterwards.
+
+The implementation is independent from the existing mention system, which keeps the behaviour of `@` and `#` clearly separated. This makes the feature easier to maintain and avoids mixing hashtags with page references, date references or reminders.
+
+The solution introduces changes to the existing codebase while still providing a clear extension point for future improvements. In the future, this implementation can be expanded with dynamic tag suggestions, tag search and filtering.
+
 
 ## Links to AppFlowy's repository
 **Issue:** https://github.com/AppFlowy-IO/AppFlowy/issues/8658
+
 <img width="942" height="491" alt="image" src="https://github.com/user-attachments/assets/a4921888-137e-4fca-925c-70ddd087f702" /><br>
 
 
 **Pull request:** https://github.com/AppFlowy-IO/AppFlowy/pull/8667
+
 <img width="942" height="493" alt="image" src="https://github.com/user-attachments/assets/f29ef640-66b4-4de3-b5b9-f874abbc8341" /><br>
 
 
