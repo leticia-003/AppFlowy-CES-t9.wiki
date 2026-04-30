@@ -61,7 +61,7 @@ Key design decisions:
     hashtagActionsCommand(...)
     ```
 
-### 3. Inline action handler
+#### 3. Inline action handler
 
 Implemented `HashtagReferenceService` (in `hashtag_reference.dart`??????):
 
@@ -78,13 +78,13 @@ Implemented `HashtagReferenceService` (in `hashtag_reference.dart`??????):
 
 This ensures that the hashtag is inserted, space is added and the cursor is repositioned.
 
-### 4. Rendering
+#### 4. Rendering
 - `editor_style.dart`
   - Added support for hashtag attribute
   - Rendered using WidgetSpan
 
 
-### 5. Text export
+#### 5. Text export
 - `text_delta_extension.dart`
 
 Added support for converting internal representation to readable text:
@@ -94,7 +94,7 @@ if (op.text == HashtagBlockKeys.hashtagChar) {
 }
 ```
 
-### 6. Markdown/parser
+#### 6. Markdown/parser
 - `custom_paragraph_node_parser.dart`
 
 Ensures hashtags are preserved when exporting: `text += '#$name';``
@@ -106,8 +106,6 @@ Hashtags are purely textual semantic markers and do not reference entities (page
 and UX intuitive.
 
 ## UML and behaviour flow (conceptual)
-
-**fazer o uml!!!!**
 
 **Before fix:** User types `#` -> No action triggered
 
