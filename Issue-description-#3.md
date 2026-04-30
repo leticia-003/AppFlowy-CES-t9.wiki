@@ -63,7 +63,7 @@ Key design decisions:
 
 #### 3. Inline action handler
 
-Implemented `HashtagReferenceService` (in `hashtag_reference.dart`??????):
+Implemented `HashtagReferenceService` (in `hashtag_reference.dart`):
 
 - Provides static suggestions (`todo`, `bug`, `idea` and others)
 - Handles selection logic
@@ -97,7 +97,7 @@ if (op.text == HashtagBlockKeys.hashtagChar) {
 #### 6. Markdown/parser
 - `custom_paragraph_node_parser.dart`
 
-Ensures hashtags are preserved when exporting: `text += '#$name';``
+Ensures hashtags are preserved when exporting: `text += '#$name';`
 
 
 #### Design considerations
