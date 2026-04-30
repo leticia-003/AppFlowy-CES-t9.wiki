@@ -38,11 +38,11 @@ Key design decisions:
 
 ### New files
 
-- `hashtag_block_keys.dart`
-- `hashtag_block.dart`
-- `hashtag_transaction_handler.dart`
-- `hashtag_reference.dart`
-- `hashtag_actions_command.dart`
+- `hashtag_block_keys.dart` defines the keys and structure used to store hashtags in the editor including the helper to build hashtag attributes.
+- `hashtag_block.dart` handles the visual rendering of hashtags as styled inline elements inside the editor (for example `#tag`).
+- `hashtag_transaction_handler.dart` registers hashtag support in the transaction system acting as a minimal placeholder for future logic.
+- `hashtag_reference.dart` implements the core logic of hashtags including suggestions and insertion behaviour when a user selects a tag.
+- `hashtag_actions_command.dart` connects the `#` character to the inline actions system triggering the hashtag menu when typed.
 
 ### Modified Files
 
