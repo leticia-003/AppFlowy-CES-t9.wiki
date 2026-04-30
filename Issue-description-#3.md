@@ -117,3 +117,30 @@ and UX intuitive.
 
 <img width="1300" height="553" alt="Captura de ecrã 2026-04-13 212154" src="https://github.com/user-attachments/assets/afa95995-8e49-4ccc-8ee4-8a290cf4d028" /> <br>
 
+## Challenges
+
+During the implementation, one of the main challenges was that the editor architecture was already strongly connected to the existing `@mention` feature. Mentions were designed to reference pages, dates, reminders and other entities while hashtags needed to behave as simpler textual semantic markers. Because of this, the solution had to reuse the editor’s inline action infrastructure without coupling hashtags directly to the mention system.
+
+Another challenge was the transaction system. Some parts of the editor transaction handling were mainly designed around mention blocks which meant that hashtag support had to be introduced carefully. For the initial version, the hashtag transaction handler was kept minimal, allowing the feature to work without adding unnecessary backend or synchronization complexity.
+
+A specific issue appeared after inserting a hashtag: the user could not continue typing naturally after the inserted inline block. This happened because the hashtag was inserted as a special inline element, leaving the cursor positioned too close to the block. The fix was to manually insert a space after the hashtag and move the cursor after that space.
+
+There was also a possible conflict with the existing `#` shortcut used by the editor to create headings. Since `#` already has meaning in markdown style editing the hashtag feature had to be implemented through the inline actions system in a way that did not break the existing heading shortcut behaviour.
+
+## Testing
+
+The feature was tested manually by inserting several different hashtags through the new `#` menu and verifying that each selected hashtag appeared correctly inside the editor. The tests also included writing text before and after hashtags to confirm that normal typing continued to work after insertion. Copy behaviour was also tested.
+
+The expected behaviour was achieved when hashtags appeared correctly in the editor, the cursor moved to the correct position after insertion and the editor continued working without crashes, freezes or unexpected text editing issues.
+
+
+
+## Links to AppFlowy's repository
+**Issue:** https://github.com/AppFlowy-IO/AppFlowy/issues/8658
+<img width="942" height="491" alt="image" src="https://github.com/user-attachments/assets/a4921888-137e-4fca-925c-70ddd087f702" /><br>
+
+
+**Pull request:** https://github.com/AppFlowy-IO/AppFlowy/pull/8667
+<img width="942" height="493" alt="image" src="https://github.com/user-attachments/assets/f29ef640-66b4-4de3-b5b9-f874abbc8341" /><br>
+
+
