@@ -117,6 +117,16 @@ and UX intuitive.
 
 <img width="1300" height="553" alt="Captura de ecrã 2026-04-13 212154" src="https://github.com/user-attachments/assets/afa95995-8e49-4ccc-8ee4-8a290cf4d028" /> <br>
 
+### Sequence diagram
+
+<img width="947" height="527" alt="image" src="https://github.com/user-attachments/assets/4cf53823-444d-4dfa-b0ea-d0ede0771426" />
+
+### Activity diagram
+
+<img width="991" height="866" alt="image" src="https://github.com/user-attachments/assets/5dbb00f2-bbe1-469c-8a95-7c7a5fdd8d50" />
+
+
+
 ## Challenges
 
 During the implementation, one of the main challenges was that the editor architecture was already strongly connected to the existing `@mention` feature. Mentions were designed to reference pages, dates, reminders and other entities while hashtags needed to behave as simpler textual semantic markers. Because of this, the solution had to reuse the editor’s inline action infrastructure without coupling hashtags directly to the mention system.
