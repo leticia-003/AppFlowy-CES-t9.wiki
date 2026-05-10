@@ -14,3 +14,24 @@ This makes it harder to notify everyone about an important update inside a docum
 - As a user I want `@all` to remain visible after reopening the document.
 - As a user I want plain-text conversion/export to preserve `@all`.
 - As a user I want to be able to test the feature even if I am the only member in the shared workspace.
+
+<img width="1511" height="859" alt="Captura de ecrã 2026-05-10, às 12 41 44" src="https://github.com/user-attachments/assets/f6239e95-d5ac-487c-a41d-34601eec642c" />
+
+## Design of the Fix
+
+The solution follows the existing inline mention architecture already used by the editor. Instead of creating a completely separate system, the fix extends the current `@mention` flow with a new mention type dedicated to all workspace members.
+
+Key design decisions:
+- Reuse the existing inline `@` actions system.
+- Add a new mention type: `allMembers`.
+- Store metadata directly in the mention attributes.
+- Keep the feature available only for non-local/shared workspaces.
+- Allow the option to appear even when the workspace has only one member, to support manual testing.
+
+### Behaviour design
+
+- Typing `@` opens the existing inline actions menu.
+- If the workspace is shared/cloud, an `@all` option is included.
+- Selecting `@all` inserts a styled inline mention token.
+- The mention is serialized in the document model with workspace and member metadata.
+- Plain-text conversion returns `@all` instead of the internal placeholder character.
