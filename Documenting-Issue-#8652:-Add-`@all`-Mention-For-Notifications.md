@@ -35,3 +35,99 @@ Key design decisions:
 - Selecting `@all` inserts a styled inline mention token.
 - The mention is serialized in the document model with workspace and member metadata.
 - Plain-text conversion returns `@all` instead of the internal placeholder character.
+
+## Source Code Changes
+
+<!-- Insert git diff screenshot here -->
+
+### New files
+
+- `mention_all_members_block.dart`  
+  Handles the visual rendering of the `@all` inline mention inside the editor.
+
+- `all_members_notification.dart`  
+  Implements the inline action handler responsible for showing the `@all` option, fetching workspace members and inserting the mention into the document.
+
+### Modified Files
+
+#### 1. Mention model integration
+
+- `mention_block.dart`
+  - Added new mention type:
+    ```dart
+    allMembers
+    ```
+  - Added new mention keys:
+    - `workspace_id`
+    - `member_count`
+    - `member_emails`
+    - `label`
+  - Added helper:
+    ```dart
+    buildMentionAllMembersAttributes(...)
+    ```
+  - Added rendering branch for the new `allMembers` mention type.
+
+#### 2. Editor integration
+
+- `editor_page.dart`
+  - Registered the new inline action handler:
+    ```dart
+    AllMembersNotificationService(context)
+    ```
+
+#### 3. Inline action handler
+
+Implemented `AllMembersNotificationService` (in `all_members_notification.dart`):
+
+- Detects the current workspace using `UserWorkspaceBloc`
+- Ignores local workspaces
+- Fetches workspace members using `UserBackendService`
+- Shows `@all` in the `@` menu
+- Inserts a serialized mention when selected
+
+#### Key insertion logic
+
+```dart
+..replaceText(
+  node,
+  start,
+  end,
+  MentionBlockKeys.mentionChar,
+  attributes: MentionBlockKeys.buildMentionAllMembersAttributes(
+    workspaceId: workspaceId,
+    memberEmails: memberEmails,
+  ),
+)
+```
+This ensures the editor inserts a real inline mention token instead of plain text.
+
+#### 4. Rendering
+editor_style.dart
+Added support for the new mention type in the inline renderer
+Ensures the mention gets a stable key and is rendered via WidgetSpan
+
+#### 5. Text export / readable text conversion
+text_delta_extension.dart
+Added support for converting the internal representation to readable text:
+
+```
+} else if (mentionType == MentionType.allMembers.name) {
+  final label = mention?[MentionBlockKeys.label] ?? 'all';
+  text += '@$label';
+}
+```
+This guarantees that plain-text output preserves @all.
+
+#### 6. Testing adjustment
+A final adjustment was made in the handler logic so @all is shown even when the shared workspace contains only one member:
+
+```
+if (members.isEmpty) {
+  return InlineActionsResult(title: 'Notifications', results: const []);
+}
+```
+This replaced the stricter condition that previously required more than one member.
+
+Design considerations
+Unlike page mentions or reminders, @all is not a reference to a single entity. It represents a collective mention action for the current workspace. Because of that, the implementation stores workspace-level metadata and a list of member emails directly in the mention attributes, while still fitting into the current editor mention system.
