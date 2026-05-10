@@ -15,7 +15,7 @@ This makes it harder to notify everyone about an important update inside a docum
 - As a user I want plain-text conversion/export to preserve `@all`.
 - As a user I want to be able to test the feature even if I am the only member in the shared workspace.
 
-<img width="1511" height="859" alt="Captura de ecrã 2026-05-10, às 12 41 44" src="https://github.com/user-attachments/assets/f6239e95-d5ac-487c-a41d-34601eec642c" />
+<img width="1510" height="447" alt="Captura de ecrã 2026-05-10, às 12 44 01" src="https://github.com/user-attachments/assets/1798b9eb-571f-415d-be08-83f570faa76f" />
 
 ## Design of the Fix
 
