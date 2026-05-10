@@ -129,5 +129,5 @@ if (members.isEmpty) {
 ```
 This replaced the stricter condition that previously required more than one member.
 
-Design considerations
+#### Design considerations
 Unlike page mentions or reminders, @all is not a reference to a single entity. It represents a collective mention action for the current workspace. Because of that, the implementation stores workspace-level metadata and a list of member emails directly in the mention attributes, while still fitting into the current editor mention system.
