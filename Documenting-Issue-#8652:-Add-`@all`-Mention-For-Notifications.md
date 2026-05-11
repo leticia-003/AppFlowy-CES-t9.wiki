@@ -142,7 +142,7 @@ Unlike page mentions or reminders, @all is not a reference to a single entity. I
 
 
 ### Activity diagram
-<img width="895" height="1756" alt="ActivityDiag" src="https://github.com/user-attachments/assets/45b18ca5-21f1-4594-93e4-e923010c5513" />
+<img width="500" height="1000" alt="ActivityDiag" src="https://github.com/user-attachments/assets/45b18ca5-21f1-4594-93e4-e923010c5513" />
 
 
 ## Challenges
