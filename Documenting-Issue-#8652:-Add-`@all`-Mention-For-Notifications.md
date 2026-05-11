@@ -139,3 +139,42 @@ Unlike page mentions or reminders, @all is not a reference to a single entity. I
 
 **After fix:** User types @ -> Menu opens -> @all appears -> User selects it -> Inline mention inserted -> Mention preserved in document
 <img width="1283" height="872" alt="Captura de ecrã 2026-04-11, às 21 16 37" src="https://github.com/user-attachments/assets/e00b983c-a835-4441-9b48-740df8ea449b" />
+
+
+### Activity diagram
+
+## Challenges
+During the implementation, one of the main challenges was that this branch did not contain a full existing person-mention system ready to extend. The editor already supported @ actions for pages, dates and reminders, but not a built-in “mention all members” flow. Because of this, the feature had to be introduced by extending the current mention architecture carefully without breaking the existing inline actions.
+
+Another challenge was identifying the correct place to integrate the feature. The mention rendering logic, inline actions menu and document serialization are split across different editor files, so the implementation had to update several layers consistently: menu registration, mention attributes, mention rendering and plain-text conversion.
+
+A practical testing challenge also appeared: at first, @all only showed when the workspace had more than one member. That made the feature hard to validate manually in a shared workspace containing only one user. To solve this, the condition was relaxed so the option still appears as long as the workspace is shared/cloud and has at least one member.
+
+A final limitation is architectural: this branch supports the editor-side @all experience, but it does not include the complete backend notification pipeline for actually sending notifications to every member. The frontend part is functional, but server-side notification behaviour depends on code outside this implementation.
+
+## Testing
+The feature was tested manually by opening a shared/cloud workspace document and typing @ inside the editor. The tests verified that:
+
+@all appears in the inline actions menu
+selecting @all inserts a single inline mention token
+the mention renders correctly in the editor
+reopening or continuing to edit the document keeps the mention visible
+plain-text conversion preserves the value as @all
+Static validation was also performed with:
+
+flutter analyze --no-pub
+The expected behaviour was achieved when @all appeared in shared workspaces, was inserted correctly as an inline mention and remained stable in the editor without crashes or syntax issues.
+
+## Result
+The final result is a functional @all mention option integrated into the AppFlowy editor. Users can type @, select @all and insert a dedicated inline mention token that is rendered correctly and preserved in the document representation.
+
+The implementation reuses the existing mention system instead of introducing a separate parallel architecture, which keeps the change consistent with the current editor design. The solution also supports manual validation in single-member shared workspaces, which made testing more practical.
+
+This fix provides a clean extension point for future work. If full notification delivery for all members is added later on the backend side, the editor already stores the necessary workspace/member metadata to support that evolution.
+
+## Links to AppFlowy's repository
+Issue: https://github.com/AppFlowy-IO/AppFlowy/issues/8652
+
+Pull request:
+
+<!-- Add your PR link here if available -->
