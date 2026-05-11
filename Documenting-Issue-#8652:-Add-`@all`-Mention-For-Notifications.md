@@ -175,6 +175,4 @@ This fix provides a clean extension point for future work. If full notification 
 ## Links to AppFlowy's repository
 Issue: https://github.com/AppFlowy-IO/AppFlowy/issues/8652
 
-Pull request:
-
-<!-- Add your PR link here if available -->
+Pull request: https://github.com/AppFlowy-IO/AppFlowy/pull/8660
