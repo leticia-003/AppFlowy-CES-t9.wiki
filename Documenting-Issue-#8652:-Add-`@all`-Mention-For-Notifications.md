@@ -15,7 +15,7 @@ This makes it harder to notify everyone about an important update inside a docum
 - As a user I want plain-text conversion/export to preserve `@all`.
 - As a user I want to be able to test the feature even if I am the only member in the shared workspace.
 
-<img width="1510" height="447" alt="Captura de ecrã 2026-05-10, às 12 44 01" src="https://github.com/user-attachments/assets/1798b9eb-571f-415d-be08-83f570faa76f" />
+<img width="1920" height="990" alt="Captura de ecrã 2026-05-10, às 12 39 19" src="https://github.com/user-attachments/assets/c7629d90-c291-43ad-ba83-45c0c52a0158" />
 
 ## Design of the Fix
 
@@ -131,3 +131,11 @@ This replaced the stricter condition that previously required more than one memb
 
 #### Design considerations
 Unlike page mentions or reminders, @all is not a reference to a single entity. It represents a collective mention action for the current workspace. Because of that, the implementation stores workspace-level metadata and a list of member emails directly in the mention attributes, while still fitting into the current editor mention system.
+
+### UML and behaviour flow (conceptual)
+Before fix: User types @ -> Existing menu opens -> No @all option available
+<img width="1920" height="990" alt="Captura de ecrã 2026-05-10, às 12 39 19" src="https://github.com/user-attachments/assets/4f1630ec-c419-498b-ab47-65e8bb5fb780" />
+
+
+After fix: User types @ -> Menu opens -> @all appears -> User selects it -> Inline mention inserted -> Mention preserved in document
+<img width="1283" height="872" alt="Captura de ecrã 2026-04-11, às 21 16 37" src="https://github.com/user-attachments/assets/e00b983c-a835-4441-9b48-740df8ea449b" />
