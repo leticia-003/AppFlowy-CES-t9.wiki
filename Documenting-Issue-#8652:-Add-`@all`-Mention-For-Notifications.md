@@ -142,6 +142,8 @@ Unlike page mentions or reminders, @all is not a reference to a single entity. I
 
 
 ### Activity diagram
+<img width="895" height="1756" alt="ActivityDiag" src="https://github.com/user-attachments/assets/45b18ca5-21f1-4594-93e4-e923010c5513" />
+
 
 ## Challenges
 During the implementation, one of the main challenges was that this branch did not contain a full existing person-mention system ready to extend. The editor already supported @ actions for pages, dates and reminders, but not a built-in “mention all members” flow. Because of this, the feature had to be introduced by extending the current mention architecture carefully without breaking the existing inline actions.
