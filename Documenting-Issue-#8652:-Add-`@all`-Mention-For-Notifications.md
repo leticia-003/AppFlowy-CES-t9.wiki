@@ -132,10 +132,10 @@ This replaced the stricter condition that previously required more than one memb
 #### Design considerations
 Unlike page mentions or reminders, @all is not a reference to a single entity. It represents a collective mention action for the current workspace. Because of that, the implementation stores workspace-level metadata and a list of member emails directly in the mention attributes, while still fitting into the current editor mention system.
 
-### UML and behaviour flow (conceptual)
-Before fix: User types @ -> Existing menu opens -> No @all option available
+## UML and behaviour flow (conceptual)
+**Before fix:** User types @ -> Existing menu opens -> No @all option available
 <img width="1920" height="990" alt="Captura de ecrã 2026-05-10, às 12 39 19" src="https://github.com/user-attachments/assets/4f1630ec-c419-498b-ab47-65e8bb5fb780" />
 
 
-After fix: User types @ -> Menu opens -> @all appears -> User selects it -> Inline mention inserted -> Mention preserved in document
+**After fix:** User types @ -> Menu opens -> @all appears -> User selects it -> Inline mention inserted -> Mention preserved in document
 <img width="1283" height="872" alt="Captura de ecrã 2026-04-11, às 21 16 37" src="https://github.com/user-attachments/assets/e00b983c-a835-4441-9b48-740df8ea449b" />
