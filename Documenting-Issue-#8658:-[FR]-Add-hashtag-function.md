@@ -178,5 +178,20 @@ Based on the experience of implementing the hashtag feature (#8658), the overall
 | Community Support | 3/5 | The GitHub repository is active and issues/pull requests are well managed. However, the comunication with moderators is made though Discord and it takes some days or even weeks for them to reply and some moderators don't even reply. |
 | Testing Infrastructure | 3/5 | While the project contains tests, the hashtag feature mainly required manual testing because there were limited examples of automated tests for similar inline editor behaviours. |
 
+## Main maintainability observations
+
+One positive aspect of the project is the modular editor plugin architecture. The existence of components such as inline actions, shortcuts and renderers made it possible to reuse existing patterns when implementing hashtags. This reduced the amount of code that needed to be introduced and minimized the impact on the rest of the editor.
+
+However, maintainability is affected by the strong coupling between some systems and the existing `@mention` feature. Several parts of the transaction and inline logic were designed specifically around mentions instead of generic inline entities. Because of this, introducing hashtags required understanding internal dependencies that were not immediately obvious.
+
+Another challenge was the lack of detailed internal documentation for the editor flow. Understanding how shortcuts, inline menus, rendering and transaction updates interacted required navigating through multiple files and experimenting directly with the codebase.
+
+## Suggested improvements
+
+- Improve documentation of the editor architecture, especially the flow between shortcuts, inline actions and transaction handlers.
+- Generalize mention-specific logic into reusable inline entity abstractions.
+- Add automated tests for inline editor behaviours such as cursor movement and inline insertion.
+- Provide extension development guidelines for contributors implementing new editor plugins.
+- Reduce coupling between transaction handling and mention-specific data structures.
 
 
