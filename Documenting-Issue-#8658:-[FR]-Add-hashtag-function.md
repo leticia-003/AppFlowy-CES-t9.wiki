@@ -165,3 +165,18 @@ The solution introduces changes to the existing codebase while still providing a
 <img width="942" height="493" alt="image" src="https://github.com/user-attachments/assets/f29ef640-66b4-4de3-b5b9-f874abbc8341" /><br>
 
 
+# Project Maintainability Status
+
+Based on the experience of implementing the hashtag feature (#8658), the overall maintainability of the AppFlowy project can be considered **Good (B / 4 out of 5)**. The project has a modular architecture and a relatively organized editor system which made it possible to extend existing functionality without major structural changes. However, some areas of the codebase are strongly coupled to previous implementations, especially around the mention and transaction systems which increases the effort required to introduce new inline features.
+
+| Artefact | Rating | Assessment |
+|---|---|---|
+| Documentation | 3/5 | The project documentation provides a general understanding of the architecture but there is limited detailed documentation about the editor internals and inline action system. Understanding how mentions, shortcuts and transactions interacted required inspecting multiple files manually. |
+| Source Code Structure | 4/5 | The codebase is generally modular and organized, especially in the editor plugin structure. |
+| Code Readability | 4/5 | Most files use clear naming conventions and consistent architecture. However, some systems are tightly coupled to mentions, making it harder to generalize functionality for new inline elements. |
+| Extensibility | 4/5 | The editor architecture supports extensions through plugins, handlers and shortcuts. Creating a new hashtag system was possible without large structural changes. |
+| Community Support | 3/5 | The GitHub repository is active and issues/pull requests are well managed. However, the comunication with moderators is made though Discord and it takes some days or even weeks for them to reply and some moderators don't even reply. |
+| Testing Infrastructure | 3/5 | While the project contains tests, the hashtag feature mainly required manual testing because there were limited examples of automated tests for similar inline editor behaviours. |
+
+
+
