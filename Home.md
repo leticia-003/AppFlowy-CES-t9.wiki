@@ -24,3 +24,6 @@ This wiki contains the analysis of the AppFlowy project.
 👉 [Beatriz Bernardo – Issue description #3](https://github.com/leticia-003/AppFlowy-CES-t9/wiki/Issue-description-%233) (Document issue & Project Maintainability Status)
 
 👉 [Letícia Coelho – Documenting Issue #8652: Add `@all` Mention For Notifications](https://github.com/leticia-003/AppFlowy-CES-t9/wiki/Documenting-Issue-%238652:-Add-%60@all%60-Mention-For-Notifications) (Document issue & Project Maintainability Status)
+
+👉 [AppFlowy – Project Maintainability Status](https://github.com/leticia-003/AppFlowy-CES-t9/wiki/AppFlowy-%E2%80%93-Project-Maintainability-Status)
+
